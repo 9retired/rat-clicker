@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://b6teh2lfgoixy"]
+
+[ext_resource type="Texture2D" uid="uid://duogwmwjeslxr" path="res://images/the-rat-that-is-clicked-1.png" id="1_3eh75"]
+[ext_resource type="Script" uid="uid://0stqodci0jm7" path="res://src/main/main.gd" id="1_3s6yk"]
+[ext_resource type="ArrayMesh" uid="uid://2yp7h8u753ro" path="res://models/Rat/Rat.obj" id="3_ab7mr"]
+[ext_resource type="Texture2D" uid="uid://dv7eotgaoru4o" path="res://models/Rat/ea2aa8b2.png" id="4_djufw"]
+[ext_resource type="Script" uid="uid://ctci754mpngd0" path="res://src/main/monitor_screen.gd" id="4_frqgp"]
+[ext_resource type="Shader" uid="uid://cou7qgmdhw5ak" path="res://shaders/sky.gdshader" id="5_jkpqq"]
+[ext_resource type="Script" uid="uid://2410pfgo4w1y" path="res://src/main/rotating_rat.gd" id="5_jqarl"]
+[ext_resource type="Texture2D" uid="uid://b3vvnxwsqdas0" path="res://images/monitor.png" id="7_30cu5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jkpqq"]
+resource_name = "ea2aa8b2_dds"
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("4_djufw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jqarl"]
+resource_name = "ea2aa8b2_dds"
+transparency = 1
+depth_draw_mode = 1
+albedo_texture = ExtResource("4_djufw")
+
+[sub_resource type="Gradient" id="Gradient_jkpqq"]
+offsets = PackedFloat32Array(0, 0.51237196, 1)
+colors = PackedColorArray(0.99707, 0, 0.2839765, 1, 0, 0, 1, 1, 0.99707, 0, 0.2839765, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jkpqq"]
+gradient = SubResource("Gradient_jkpqq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_djufw"]
+shader = ExtResource("5_jkpqq")
+shader_parameter/gradient1 = SubResource("GradientTexture1D_jkpqq")
+shader_parameter/special_sky_color = Vector3(0.9, 0.6, 1)
+
+[sub_resource type="Sky" id="Sky_ollmt"]
+sky_material = SubResource("ShaderMaterial_djufw")
+
+[sub_resource type="Environment" id="Environment_it6hf"]
+background_mode = 2
+background_color = Color(0.21325204, 0.40031654, 0.5373963, 1)
+sky = SubResource("Sky_ollmt")
+
+[node name="Main" type="Control" unique_id=1276360389]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3s6yk")
+
+[node name="Container" type="Control" parent="." unique_id=1903717642]
+layout_mode = 1
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -324.0
+offset_bottom = 324.0
+grow_vertical = 2
+
+[node name="Rat" type="TextureRect" parent="Container" unique_id=1802695748]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -99.5
+offset_bottom = 99.5
+grow_horizontal = 0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0.333, 0.5)
+texture = ExtResource("1_3eh75")
+
+[node name="RatButton" type="Button" parent="Container/Rat" unique_id=1488585461]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -104.0
+offset_right = 271.0
+offset_bottom = 92.0
+grow_vertical = 2
+
+[node name="Monitor" type="TextureRect" parent="." unique_id=1877088438]
+z_index = 1
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -563.0
+offset_top = -254.0
+offset_right = -307.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2, 2)
+texture = ExtResource("7_30cu5")
+
+[node name="MonitorScreen" type="Control" parent="Monitor" unique_id=1467200655]
+z_index = -1
+anchors_preset = 0
+offset_left = 38.5
+offset_top = 37.5
+offset_right = 219.0
+offset_bottom = 175.5
+script = ExtResource("4_frqgp")
+
+[node name="TopBar" type="ColorRect" parent="Monitor/MonitorScreen" unique_id=164204795]
+layout_mode = 0
+offset_right = 180.5
+offset_bottom = 21.5
+color = Color(0, 0.11372549, 1, 1)
+
+[node name="Clicks" type="Label" parent="Monitor/MonitorScreen/TopBar" unique_id=67382137]
+layout_mode = 1
+offset_left = 2.5
+offset_top = 0.5
+offset_right = 42.5
+offset_bottom = 23.5
+text = "0c"
+
+[node name="Money" type="Label" parent="Monitor/MonitorScreen/TopBar" unique_id=1019121121]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -42.5
+offset_top = 0.5
+offset_right = -2.5
+offset_bottom = 23.5
+grow_horizontal = 0
+text = "0$"
+horizontal_alignment = 2
+
+[node name="Background" type="ColorRect" parent="Monitor/MonitorScreen" unique_id=1293615471]
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RatCam" type="SubViewportContainer" parent="Monitor/MonitorScreen/Background" unique_id=2107691111]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -186.5
+offset_top = -67.5
+offset_right = 3.0
+offset_bottom = 68.0
+grow_horizontal = 0
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Monitor/MonitorScreen/Background/RatCam" unique_id=1967997248]
+handle_input_locally = false
+size = Vector2i(189, 135)
+render_target_update_mode = 0
+
+[node name="RotatingRat" type="MeshInstance3D" parent="Monitor/MonitorScreen/Background/RatCam/SubViewport" unique_id=1271967939]
+transform = Transform3D(1, 0, 0, 0, 0.7885628, 0.6149543, 0, -0.6149543, 0.7885628, 0, 0, -27.716396)
+mesh = ExtResource("3_ab7mr")
+surface_material_override/0 = SubResource("StandardMaterial3D_jkpqq")
+surface_material_override/1 = SubResource("StandardMaterial3D_jqarl")
+script = ExtResource("5_jqarl")
+
+[node name="Camera3D" type="Camera3D" parent="Monitor/MonitorScreen/Background/RatCam/SubViewport" unique_id=385793783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.287737, 47.213375)
+fov = 31.7
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Monitor/MonitorScreen/Background/RatCam/SubViewport" unique_id=1741827295]
+environment = SubResource("Environment_it6hf")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Monitor/MonitorScreen/Background/RatCam/SubViewport" unique_id=1995055457]
+transform = Transform3D(-0.41966945, -0.40638864, 0.81161946, 0.48360136, 0.65658164, 0.5788181, -0.76811934, 0.6354124, -0.07901719, 0, 0, 0)
+shadow_enabled = true
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="Monitor/MonitorScreen/Background/RatCam/SubViewport" unique_id=1892774366]
+transform = Transform3D(0.3491812, -0.4475194, -0.82328546, 0.868267, 0.48493168, 0.104661345, 0.35239902, -0.75137734, 0.55789524, 0, 0, 0)
+light_energy = 0.33
+shadow_enabled = true
+sky_mode = 1

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bncobkpog4gnl"
+path="res://.godot/imported/Back Then.mp3-b0d67c8165973ac19fbbd3f40b8d9ca5.mp3str"
+
+[deps]
+
+source_file="res://music/Back Then.mp3"
+dest_files=["res://.godot/imported/Back Then.mp3-b0d67c8165973ac19fbbd3f40b8d9ca5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=160.0
+beat_count=0
+bar_beats=4

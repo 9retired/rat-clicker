@@ -23,6 +23,7 @@
 [ext_resource type="Shader" uid="uid://cr0sqhhie5a5c" path="res://shaders/noise.gdshader" id="18_nevsn"]
 [ext_resource type="Shader" uid="uid://bctgyr7r6yyoy" path="res://shaders/vignette.gdshader" id="23_g523h"]
 [ext_resource type="Texture2D" uid="uid://c5savwtw3w70k" path="res://images/ratthug.png" id="23_lpaod"]
+[ext_resource type="Script" uid="uid://c84adabxwmmnv" path="res://src/main/friend_environment.gd" id="24_lpaod"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_suhym"]
 shader = ExtResource("23_g523h")
@@ -128,16 +129,33 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.033333335, 0.23333333),
-"transitions": PackedFloat32Array(1, 1, 1),
+"transitions": PackedFloat32Array(1, 0.2757077, 0.11518528),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_w0ps7"]
+resource_name = "tense"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.9)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jf15o"]
 _data = {
 &"RESET": SubResource("Animation_g523h"),
 &"dance_h": SubResource("Animation_lpaod"),
-&"dance_v": SubResource("Animation_jf15o")
+&"dance_v": SubResource("Animation_jf15o"),
+&"tense": SubResource("Animation_w0ps7")
 }
 
 [node name="Main" type="Control" unique_id=1276360389]
@@ -235,7 +253,6 @@ offset_bottom = 92.0
 grow_vertical = 2
 
 [node name="Monitor" type="TextureRect" parent="." unique_id=1877088438]
-z_index = 1
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 6
@@ -450,6 +467,7 @@ color = Color(0, 0.21960784, 0.38039216, 1)
 script = ExtResource("11_erw1m")
 
 [node name="AppsTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=682010050]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -470,7 +488,7 @@ offset_right = 50.0
 offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1, 1.33599)
+theme_override_font_sizes/font_size = 16
 text = "RAT CAM"
 script = ExtResource("12_w0wra")
 metadata/_custom_type_script = "uid://h7i44cdvsoe4"
@@ -488,7 +506,6 @@ offset_right = 20.0
 offset_bottom = 22.314594
 grow_horizontal = 2
 grow_vertical = 0
-text = "1500$"
 horizontal_alignment = 1
 
 [node name="ShopButton" type="Button" parent="Monitor/MonitorScreen/Background/Shop/AppsTab" unique_id=820173249]
@@ -498,15 +515,30 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 49.83789
+offset_left = 61.83789
 offset_top = -15.0
-offset_right = 149.83789
-offset_bottom = 26.0
+offset_right = 161.83789
+offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
+text = "FRIEND"
 script = ExtResource("12_w0wra")
 item = 2
 metadata/_custom_type_script = "uid://h7i44cdvsoe4"
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/AppsTab/ShopButton" unique_id=1740406449]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -23.0
+offset_top = 3.0
+offset_right = 23.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="UpgradesTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=878094471]
 visible = false
@@ -518,7 +550,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CodesTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=130023998]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -545,6 +576,7 @@ text = "Buy Code"
 script = ExtResource("12_w0wra")
 item = 1
 bought_text = &"All Found!"
+custom_label_text_addition = &" per code"
 metadata/_custom_type_script = "uid://h7i44cdvsoe4"
 
 [node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/CodesTab/ShopButton" unique_id=1027009320]
@@ -557,7 +589,6 @@ offset_top = -22.333334
 offset_right = 20.0
 offset_bottom = 0.66666603
 grow_horizontal = 2
-text = "20k"
 horizontal_alignment = 1
 
 [node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/CodesTab" unique_id=1680117940]
@@ -694,7 +725,6 @@ stream = ExtResource("6_g523h")
 stream = ExtResource("7_lpaod")
 
 [node name="ThugCode" type="Control" parent="." unique_id=245530273]
-visible = false
 z_index = 99
 layout_mode = 1
 anchors_preset = 15
@@ -749,3 +779,25 @@ horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ThugCode/ColorRect" unique_id=990537489]
 libraries/ = SubResource("AnimationLibrary_jf15o")
+
+[node name="FriendEnvironment" type="Node2D" parent="." unique_id=456437434]
+visible = false
+position = Vector2(993, 992)
+script = ExtResource("24_lpaod")
+
+[node name="LimitLeft" type="Node2D" parent="FriendEnvironment" unique_id=452209029]
+position = Vector2(-700, -84)
+
+[node name="LimitRight" type="Node2D" parent="FriendEnvironment" unique_id=1113202765]
+position = Vector2(0, 52)
+
+[node name="BlackScreen" type="ColorRect" parent="." unique_id=612427660]
+visible = false
+z_index = 999
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

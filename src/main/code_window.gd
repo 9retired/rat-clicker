@@ -16,6 +16,8 @@ func _on_submit_button_pressed():
 		return
 	var input : String = code_input.text
 	for code in GameLogic.CODES:
+		if input == "UNDERKING" and GameLogic.seen_underking == true:
+			break
 		if input == code:
 			GameLogic.call("code_"+code.to_lower())
 			if !codes_used.has(code):
@@ -38,6 +40,6 @@ func alert_invalid():
 func update_codes_used():
 	codes_used_label.text = (
 		"CODES USED "
-		+ str(codes_used.size())
+		+ str(codes_used.size() - int(GameLogic.seen_underking))
 		+ "/"
-		+ str(GameLogic.CODES.size()))
+		+ str(GameLogic.CODES.size() - int(GameLogic.seen_underking)))

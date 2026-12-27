@@ -24,10 +24,14 @@ func _ready() -> void:
 	#_start()
 
 func _start():
+	rat.visible = false
 	label.visible = false
 	print("started")
 	visible = true
 	MusicSingleton.play_track(MusicSingleton.Tracks.THUG)
+	
+	while rat.flip_h == true:
+		flip_rat()
 	
 	await get_tree().create_timer(10.0).timeout
 	
@@ -54,8 +58,35 @@ func _physics_process(_delta: float) -> void:
 func music_animation(song_data : Dictionary):
 	var beat : int = song_data.get("beat")
 	var bar : int = song_data.get("bar")
+	var phase : float = song_data.get("beat_phase")
+	
+	if bar == 1 and beat <= 2:
+		if (phase <= 0.25) or (phase >= 0.5 and phase <= 0.75):
+			rat.visible = false
+		else:
+			rat.visible = true
+		
+		if beat == 1:
+			rat.offset_transform_scale = Vector2(0.2,0.2)
+			if phase >= 0.5:
+				rat.offset_transform_scale = Vector2(0.4,0.4)
+		elif beat == 2:
+			rat.offset_transform_scale = Vector2(0.6,0.6)
+			if phase >= 0.5:
+				rat.offset_transform_scale = Vector2(0.8,0.8)
+		else:
+			rat.offset_transform_scale = Vector2(1.0,1.0)
+		
+	else:
+		rat.visible = true
+		rat.offset_transform_scale = Vector2(1.0,1.0)
+	
+	
+	
+	
 	if last_beat == beat:
 		return
+	
 	
 	if bar > 1:
 		if beat == 1:
@@ -64,6 +95,8 @@ func music_animation(song_data : Dictionary):
 				animation_player.play("dance_v")
 			else:
 				animation_player.play("dance_v")
+	if beat == 4:
+		animation_player.play("tense")
 	
 	
 	last_beat = beat

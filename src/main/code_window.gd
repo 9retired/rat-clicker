@@ -4,11 +4,6 @@ extends ColorRect
 @onready var code_input : LineEdit = $CodeInput
 @onready var submit_button : Button = $SubmitButton
 
-const CODES : Array[StringName] = [
-	"thug",
-	
-]
-
 func _ready() -> void:
 	submit_button.connect("pressed",_on_submit_button_pressed)
 
@@ -16,7 +11,7 @@ func _on_submit_button_pressed():
 	if invalid_alert.visible == true:
 		return
 	var input : String = code_input.text
-	for code in CODES:
+	for code in GameLogic.CODES:
 		if input == code:
 			call("code_"+code)
 			code_input.text = ""

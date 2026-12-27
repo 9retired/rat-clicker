@@ -10,6 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://d4ev2d286g8sb" path="res://images/windows-xp-bliss-4k-lu-1959686447.jpg" id="5_km7bn"]
 [ext_resource type="Texture2D" uid="uid://b3vvnxwsqdas0" path="res://images/monitor.png" id="7_30cu5"]
 [ext_resource type="Script" uid="uid://4hvy5ljwk2pj" path="res://src/main/code_window.gd" id="9_2nke2"]
+[ext_resource type="Script" uid="uid://b7jkyii63g6ll" path="res://src/main/shop.gd" id="11_erw1m"]
+[ext_resource type="Script" uid="uid://h7i44cdvsoe4" path="res://src/main/shop_button.gd" id="12_w0wra"]
+[ext_resource type="Script" uid="uid://diodkyc8hi0uk" path="res://src/main/codes_tab.gd" id="13_ibsor"]
+[ext_resource type="Texture2D" uid="uid://b4hhwq7bhyc86" path="res://images/hallway.png" id="14_hc2u7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jkpqq"]
 resource_name = "ea2aa8b2_dds"
@@ -72,8 +76,44 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3s6yk")
 
-[node name="Container" type="Control" parent="." unique_id=1903717642]
+[node name="Background" type="Control" parent="." unique_id=1556671630]
+z_index = -100
 layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Hallway" type="TextureRect" parent="Background" unique_id=57279836]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_hc2u7")
+
+[node name="Desk" type="TextureRect" parent="Background" unique_id=243308696]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Man" type="TextureRect" parent="Background" unique_id=68275703]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rat" type="Control" parent="." unique_id=1903717642]
+layout_mode = 1
+anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_top = -324.0
@@ -81,7 +121,7 @@ offset_right = 767.0
 offset_bottom = 324.0
 grow_vertical = 2
 
-[node name="Rat" type="TextureRect" parent="Container" unique_id=1802695748]
+[node name="Rat" type="TextureRect" parent="Rat" unique_id=1802695748]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -96,7 +136,7 @@ offset_transform_enabled = true
 offset_transform_pivot_ratio = Vector2(0.333, 0.5)
 texture = ExtResource("1_3eh75")
 
-[node name="RatButton" type="Button" parent="Container/Rat" unique_id=1488585461]
+[node name="RatButton" type="Button" parent="Rat/Rat" unique_id=1488585461]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 4
@@ -270,6 +310,7 @@ grow_vertical = 2
 text = "CODE INVALID!"
 
 [node name="DesktopIcons" type="Control" parent="Monitor/MonitorScreen/Background" unique_id=1744919520]
+visible = false
 layout_mode = 1
 anchor_top = 0.156
 anchor_right = 1.0
@@ -277,6 +318,155 @@ anchor_bottom = 1.0
 offset_top = -0.027999878
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Monitor/MonitorScreen/Background/DesktopIcons" unique_id=366810252]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Monitor/MonitorScreen/Background/DesktopIcons/HBoxContainer" unique_id=979245980]
+layout_mode = 2
+
+[node name="Shop" type="Button" parent="Monitor/MonitorScreen/Background/DesktopIcons/HBoxContainer/VBoxContainer" unique_id=362840206]
+layout_mode = 2
+text = "shop"
+
+[node name="Code" type="Button" parent="Monitor/MonitorScreen/Background/DesktopIcons/HBoxContainer/VBoxContainer" unique_id=40432086]
+layout_mode = 2
+text = "code"
+
+[node name="RatCam" type="Button" parent="Monitor/MonitorScreen/Background/DesktopIcons/HBoxContainer/VBoxContainer" unique_id=1380726854]
+layout_mode = 2
+text = "cam"
+
+[node name="Shop" type="ColorRect" parent="Monitor/MonitorScreen/Background" unique_id=1469389651]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.21960784, 0.38039216, 1)
+script = ExtResource("11_erw1m")
+
+[node name="AppsTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=682010050]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Monitor/MonitorScreen/Background/Shop/AppsTab" unique_id=1840989236]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -2.8333359
+offset_right = 50.0
+offset_bottom = 28.166664
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1.33599)
+text = "cam - 1500$"
+script = ExtResource("12_w0wra")
+metadata/_custom_type_script = "uid://h7i44cdvsoe4"
+
+[node name="UpgradesTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=878094471]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CodesTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=130023998]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_ibsor")
+
+[node name="ShopButton" type="Button" parent="Monitor/MonitorScreen/Background/Shop/CodesTab" unique_id=538074267]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -85.0
+offset_top = -34.833336
+offset_right = -4.0
+offset_bottom = -3.8333435
+grow_horizontal = 0
+grow_vertical = 0
+text = "Buy Code"
+script = ExtResource("12_w0wra")
+item = 1
+bought_text = &"No More"
+metadata/_custom_type_script = "uid://h7i44cdvsoe4"
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/CodesTab/ShopButton" unique_id=1027009320]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = -22.333334
+offset_right = 20.0
+offset_bottom = 0.66666603
+grow_horizontal = 2
+text = "20k"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/CodesTab" unique_id=1680117940]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0.16666667
+offset_top = -19.833336
+offset_right = 65.166664
+offset_bottom = 3.1666641
+grow_vertical = 2
+text = "code list"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Monitor/MonitorScreen/Background/Shop/CodesTab" unique_id=1080610291]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = 0.16667175
+offset_right = 95.5
+offset_bottom = 64.83333
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Monitor/MonitorScreen/Background/Shop/CodesTab/ScrollContainer" unique_id=474699175]
+layout_mode = 2
+
+[node name="TabBar" type="TabBar" parent="Monitor/MonitorScreen/Background/Shop" unique_id=398106389]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.998
+anchor_bottom = 1.0
+offset_left = 0.16668701
+offset_top = 22.166664
+offset_right = 0.027679443
+offset_bottom = -84.83333
+current_tab = 0
+tab_alignment = 1
+close_with_middle_mouse = false
+tab_count = 3
+tab_0/title = "apps"
+tab_1/title = "upgr"
+tab_2/title = "code"
 
 [node name="TopBar" type="ColorRect" parent="Monitor/MonitorScreen" unique_id=164204795]
 z_index = 1

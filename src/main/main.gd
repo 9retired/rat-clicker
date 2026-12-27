@@ -1,7 +1,7 @@
 extends Control
 
-@onready var rat_button : Button = $Container/Rat/RatButton
-@onready var rat : TextureRect = $Container/Rat
+@onready var rat_button : Button = $Rat/Rat/RatButton
+@onready var rat : TextureRect = $Rat/Rat
 
 var rat_desired_offset_position : Vector2 = Vector2.ZERO
 var rat_desired_rotation : float = 0.0

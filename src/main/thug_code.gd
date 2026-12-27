@@ -18,9 +18,6 @@ func _ready() -> void:
 	visible = false
 	
 	stream = MusicSingleton.thug_beat.stream
-	@warning_ignore("integer_division")
-	loop_length = (60.0 / stream.bpm) * stream.bar_beats * (stream.beat_count/stream.bar_beats)
-	
 	#_start()
 
 func _start():
@@ -37,6 +34,9 @@ func _start():
 	
 	closeable = true
 	label.visible = true
+	await MusicSingleton.current_track.finished
+	visible = false
+	MusicSingleton.play_track(MusicSingleton.Tracks.BASE)
 
 func _physics_process(_delta: float) -> void:
 	if visible == false:

@@ -43,7 +43,7 @@ var codes_left : Array[StringName]
 var clicks : int = 0
 
 var money : int = 0
-var money_per_click : int = 2 # 2 is starting value
+var money_per_click : int = 2000000 # 2 is starting value
 
 var rat_cam_unlocked : bool = false
 var friend_unlocked : bool = false

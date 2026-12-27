@@ -6,6 +6,8 @@ extends Control
 
 @onready var friend_environment : FriendEnvironment = $FriendEnvironment
 
+@onready var monitor : Monitor = $Monitor/MonitorScreen
+
 @onready var monitor_static : ColorRect = $Monitor/MonitorScreen/Static
 @onready var static_sfx : AudioStreamPlayer = $Monitor/MonitorScreen/Static/Static
 @onready var voice_sfx : AudioStreamPlayer = $Monitor/MonitorScreen/Static/Voice
@@ -58,7 +60,15 @@ func _on_rat_click():
 	rat_sign *= -1
 	#endregion
 	
-	GameLogic.increment_clicks()
+	var mult : float = 1.0
+	
+	if monitor.current_state == Monitor.MonitorState.RAT_CAM:
+		mult += 0.5
+	
+	if friend_environment.friend != null:
+		mult += 1.0
+	
+	GameLogic.increment_clicks(mult)
 
 
 func _underking_event():

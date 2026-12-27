@@ -14,6 +14,9 @@ func _ready() -> void:
 	codes_tab.visible = false
 	tab_bar.connect("tab_changed",_on_tab_changed)
 
+func _physics_process(delta: float) -> void:
+	$UpgradesTab/Label.text = str(GameLogic.money_per_click)+"$ per click"
+
 func _on_tab_changed(tab : int):
 	apps_tab.visible = tab == 0
 	upgrades_tab.visible = tab == 1

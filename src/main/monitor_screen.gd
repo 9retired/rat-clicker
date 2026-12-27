@@ -1,5 +1,7 @@
 extends Control
 
+class_name Monitor
+
 @onready var click_label : Label = $TopBar/SelectionAnchor/Clicks
 @onready var money_label : Label = $TopBar/SelectionAnchor/Money
 @onready var home_button : Button = $TopBar/SelectionAnchor/HomeButton

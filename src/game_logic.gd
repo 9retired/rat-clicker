@@ -8,30 +8,34 @@ signal code_king_start
 
 enum ShopItem {
 	CAM,
+	FRIEND,
 	CODE,
-	FRIEND
+	PLUS_ONE_CLICK,
+	PLUS_25_CLICKS,
+	PLUS_1K_CLICKS
 }
 
 const PRICES : Dictionary[ShopItem,int] = {
-	ShopItem.CAM : 1500,
-	ShopItem.FRIEND : 1500,
-	ShopItem.CODE : 20000
+	ShopItem.CAM : 50000,
+	ShopItem.FRIEND : 50000,
+	ShopItem.CODE : 1000000000,
+	ShopItem.PLUS_ONE_CLICK : 250,
+	ShopItem.PLUS_25_CLICKS : 5500,
+	ShopItem.PLUS_1K_CLICKS : 215000
 }
 
 var shop_request_methods : Dictionary[GameLogic.ShopItem,Callable] = {
 	ShopItem.CAM : request_cam_upgrade,
 	ShopItem.FRIEND : request_friend_upgrade,
-	ShopItem.CODE : request_buy_code
+	ShopItem.CODE : request_buy_code,
+	ShopItem.PLUS_ONE_CLICK : request_buy_plus_one_click,
+	ShopItem.PLUS_25_CLICKS : request_buy_plus_25_clicks,
+	ShopItem.PLUS_1K_CLICKS : request_buy_plus_1K_clicks
 }
 
 const CODES : Array[StringName] = [ # codes can be max 12 characters
 	"thug",
-	"UNDERKING",
-	"test1",
-	"test2",
-	"test3",
-	"test4",
-	"test5"
+	"UNDERKING"
 ]
 
 var codes_left : Array[StringName]
@@ -39,7 +43,7 @@ var codes_left : Array[StringName]
 var clicks : int = 0
 
 var money : int = 0
-var money_per_click : int = 20000
+var money_per_click : int = 2 # 2 is starting value
 
 var rat_cam_unlocked : bool = false
 var friend_unlocked : bool = false
@@ -49,11 +53,13 @@ var seen_underking : bool = false
 func _ready() -> void:
 	codes_left.append_array(CODES)
 
-func increment_clicks():
+func increment_clicks(money_mult : float):
 	clicks += 1
-	
-	money += money_per_click
+	if money_mult < 1.0:
+		money_mult = 1.0
+	money += int(ceil(float(money_per_click) * money_mult))
 
+#region purchaces
 
 func request_cam_upgrade(button : ShopButton):
 	if money >= PRICES.get(ShopItem.CAM):
@@ -74,11 +80,34 @@ func request_buy_code(button : ShopButton):
 		return
 	if money < PRICES.get(ShopItem.CODE):
 		return
+	money -= PRICES.get(ShopItem.CODE)
 	var code = codes_left.pick_random()
 	codes_left.erase(code)
 	buy_code.emit(code)
 
+func request_buy_plus_one_click(_button : ShopButton):
+	if money < PRICES.get(ShopItem.PLUS_ONE_CLICK):
+		return
+	money -= PRICES.get(ShopItem.PLUS_ONE_CLICK)
+	
+	money_per_click += 1
 
+func request_buy_plus_25_clicks(_button : ShopButton):
+	if money < PRICES.get(ShopItem.PLUS_25_CLICKS):
+		return
+	money -= PRICES.get(ShopItem.PLUS_25_CLICKS)
+	
+	money_per_click += 25
+
+func request_buy_plus_1K_clicks(_button : ShopButton):
+	if money < PRICES.get(ShopItem.PLUS_1K_CLICKS):
+		return
+	money -= PRICES.get(ShopItem.PLUS_1K_CLICKS)
+	
+	money_per_click += 1000
+
+
+#endregion
 
 func code_thug():
 	code_thug_start.emit()

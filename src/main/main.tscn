@@ -523,7 +523,7 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "FRIEND"
 script = ExtResource("12_w0wra")
-item = 2
+item = 1
 metadata/_custom_type_script = "uid://h7i44cdvsoe4"
 
 [node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/AppsTab/ShopButton" unique_id=1740406449]
@@ -541,7 +541,6 @@ grow_horizontal = 2
 grow_vertical = 0
 
 [node name="UpgradesTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=878094471]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -549,7 +548,119 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ShopButton" type="Button" parent="Monitor/MonitorScreen/Background/Shop/UpgradesTab" unique_id=1625716186]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -253.16211
+offset_top = -59.0
+offset_right = -108.16211
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+1 Cash Per Click"
+script = ExtResource("12_w0wra")
+item = 3
+metadata/_custom_type_script = "uid://h7i44cdvsoe4"
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/UpgradesTab/ShopButton" unique_id=959919558]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.5
+offset_top = 1.0
+offset_right = 16.5
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "250$"
+
+[node name="ShopButton2" type="Button" parent="Monitor/MonitorScreen/Background/Shop/UpgradesTab" unique_id=1129943916]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -253.16211
+offset_top = 15.0
+offset_right = -108.16211
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+25 Cash Per Click"
+script = ExtResource("12_w0wra")
+item = 4
+metadata/_custom_type_script = "uid://h7i44cdvsoe4"
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/UpgradesTab/ShopButton2" unique_id=229848142]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.5
+offset_top = 1.0
+offset_right = 16.5
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "250$"
+
+[node name="ShopButton3" type="Button" parent="Monitor/MonitorScreen/Background/Shop/UpgradesTab" unique_id=1844498682]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -258.1621
+offset_top = 84.0
+offset_right = -103.16211
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+1K Cash Per Click"
+script = ExtResource("12_w0wra")
+item = 5
+metadata/_custom_type_script = "uid://h7i44cdvsoe4"
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/UpgradesTab/ShopButton3" unique_id=681215070]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.5
+offset_top = 1.0
+offset_right = 16.5
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "250$"
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/UpgradesTab" unique_id=1435345027]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -78.16211
+offset_top = 74.0
+offset_right = 8.837891
+offset_bottom = 97.0
+grow_horizontal = 2
+text = "x$ per click"
+
 [node name="CodesTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=130023998]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -574,9 +685,9 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "Buy Code"
 script = ExtResource("12_w0wra")
-item = 1
+item = 2
 bought_text = &"All Found!"
-custom_label_text_addition = &" per code"
+custom_label_text_addition = &"$ per code"
 metadata/_custom_type_script = "uid://h7i44cdvsoe4"
 
 [node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/CodesTab/ShopButton" unique_id=1027009320]
@@ -725,6 +836,7 @@ stream = ExtResource("6_g523h")
 stream = ExtResource("7_lpaod")
 
 [node name="ThugCode" type="Control" parent="." unique_id=245530273]
+visible = false
 z_index = 99
 layout_mode = 1
 anchors_preset = 15

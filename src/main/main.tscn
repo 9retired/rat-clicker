@@ -74,7 +74,8 @@ sky = SubResource("Sky_ollmt")
 [sub_resource type="Theme" id="Theme_km7bn"]
 Button/colors/font_hover_color = Color(1, 0.5921569, 0.53333336, 1)
 Button/colors/font_pressed_color = Color(0.9544824, 0, 0.012157635, 1)
-Button/constants/outline_size = 5
+Button/constants/outline_size = 24
+Button/font_sizes/font_size = 48
 Button/styles/disabled = SubResource("StyleBoxEmpty_erw1m")
 Button/styles/focus = SubResource("StyleBoxEmpty_w0wra")
 Button/styles/hover = SubResource("StyleBoxEmpty_ibsor")
@@ -244,20 +245,20 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -906.0
 offset_top = -379.0
-offset_right = -650.0
-offset_bottom = -129.0
+offset_right = -123.66406
+offset_bottom = 385.0
 grow_horizontal = 0
 grow_vertical = 2
-scale = Vector2(3, 3)
 texture = ExtResource("7_30cu5")
+stretch_mode = 4
 
 [node name="MonitorScreen" type="Control" parent="Monitor" unique_id=1467200655]
 z_index = -2
 anchors_preset = 0
-offset_left = 38.5
-offset_top = 37.5
-offset_right = 219.0
-offset_bottom = 175.5
+offset_left = 116.32428
+offset_top = 126.0
+offset_right = 666.00006
+offset_bottom = 536.0
 mouse_filter = 1
 script = ExtResource("4_frqgp")
 
@@ -275,22 +276,16 @@ expand_mode = 1
 [node name="RatCam" type="SubViewportContainer" parent="Monitor/MonitorScreen/Background" unique_id=2107691111]
 visible = false
 layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -186.5
-offset_top = -67.5
-offset_right = 3.0
-offset_bottom = 68.0
-grow_horizontal = 0
+anchor_bottom = 1.0
+grow_horizontal = 2
 grow_vertical = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="Monitor/MonitorScreen/Background/RatCam" unique_id=1967997248]
 handle_input_locally = false
-size = Vector2i(189, 135)
+size = Vector2i(549, 410)
 render_target_update_mode = 0
 
 [node name="RotatingRat" type="MeshInstance3D" parent="Monitor/MonitorScreen/Background/RatCam/SubViewport" unique_id=1271967939]
@@ -318,55 +313,68 @@ shadow_enabled = true
 sky_mode = 1
 
 [node name="CodeWindow" type="ColorRect" parent="Monitor/MonitorScreen/Background" unique_id=1702028835]
+visible = false
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_top = -118.16667
-offset_right = 180.16669
+offset_left = -281.16208
+offset_top = -362.0
+offset_right = 281.1621
+grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.23529412, 0, 0.24313726, 1)
 script = ExtResource("9_2nke2")
 
 [node name="CodeInput" type="LineEdit" parent="Monitor/MonitorScreen/Background/CodeWindow" unique_id=662632288]
+custom_minimum_size = Vector2(360, 120)
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 4.166667
-offset_top = -55.083344
-offset_right = 151.16667
-offset_bottom = -24.083336
-grow_vertical = 0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.500015
+offset_top = -15.5
+offset_right = 73.500015
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
 placeholder_text = "Input Code"
 alignment = 1
 
 [node name="SubmitButton" type="Button" parent="Monitor/MonitorScreen/Background/CodeWindow" unique_id=1254043748]
+custom_minimum_size = Vector2(120, 50)
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -25.333328
-offset_top = -55.75
-offset_right = -7.3333282
-offset_bottom = -24.75
-grow_horizontal = 0
-grow_vertical = 0
-text = "X"
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.16211
+offset_top = 63.0
+offset_right = 59.83789
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Submit"
 
 [node name="CodesUsed" type="Label" parent="Monitor/MonitorScreen/Background/CodeWindow" unique_id=817470236]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -72.0
-offset_top = 29.333336
-offset_right = 72.0
-offset_bottom = 52.333336
+offset_left = -183.16211
+offset_top = 37.999992
+offset_right = 182.83789
+offset_bottom = 101.99999
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 46
 text = "CODES USED 0/X"
 horizontal_alignment = 1
 
@@ -393,6 +401,7 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 58
 text = "CODE INVALID!"
 
 [node name="DesktopIcons" type="Control" parent="Monitor/MonitorScreen/Background" unique_id=1744919520]
@@ -407,26 +416,30 @@ grow_vertical = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Monitor/MonitorScreen/Background/DesktopIcons" unique_id=366810252]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 17.675781
+offset_right = 530.0
+offset_bottom = 234.068
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Monitor/MonitorScreen/Background/DesktopIcons/HBoxContainer" unique_id=979245980]
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 
 [node name="Shop" type="Button" parent="Monitor/MonitorScreen/Background/DesktopIcons/HBoxContainer/VBoxContainer" unique_id=362840206]
+custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
 text = "shop"
 
 [node name="Code" type="Button" parent="Monitor/MonitorScreen/Background/DesktopIcons/HBoxContainer/VBoxContainer" unique_id=40432086]
+custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
 text = "code"
 
 [node name="RatCam" type="Button" parent="Monitor/MonitorScreen/Background/DesktopIcons/HBoxContainer/VBoxContainer" unique_id=1380726854]
+custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
 text = "cam"
 
 [node name="Shop" type="ColorRect" parent="Monitor/MonitorScreen/Background" unique_id=1469389651]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -437,7 +450,6 @@ color = Color(0, 0.21960784, 0.38039216, 1)
 script = ExtResource("11_erw1m")
 
 [node name="AppsTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=682010050]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -453,14 +465,47 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -50.0
-offset_top = -2.8333359
+offset_top = -15.5
 offset_right = 50.0
-offset_bottom = 28.166664
+offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1, 1.33599)
-text = "cam - 1500$"
+text = "RAT CAM"
 script = ExtResource("12_w0wra")
+metadata/_custom_type_script = "uid://h7i44cdvsoe4"
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/AppsTab/Button" unique_id=1773122249]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -0.68540573
+offset_right = 20.0
+offset_bottom = 22.314594
+grow_horizontal = 2
+grow_vertical = 0
+text = "1500$"
+horizontal_alignment = 1
+
+[node name="ShopButton" type="Button" parent="Monitor/MonitorScreen/Background/Shop/AppsTab" unique_id=820173249]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 49.83789
+offset_top = -15.0
+offset_right = 149.83789
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("12_w0wra")
+item = 2
 metadata/_custom_type_script = "uid://h7i44cdvsoe4"
 
 [node name="UpgradesTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=878094471]
@@ -473,6 +518,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CodesTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=130023998]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -482,22 +528,23 @@ grow_vertical = 2
 script = ExtResource("13_ibsor")
 
 [node name="ShopButton" type="Button" parent="Monitor/MonitorScreen/Background/Shop/CodesTab" unique_id=538074267]
+custom_minimum_size = Vector2(150, 75)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -85.0
-offset_top = -34.833336
-offset_right = -4.0
-offset_bottom = -3.8333435
+offset_left = -185.0
+offset_top = -180.0
+offset_right = -35.0
+offset_bottom = -105.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "Buy Code"
 script = ExtResource("12_w0wra")
 item = 1
-bought_text = &"No More"
+bought_text = &"All Found!"
 metadata/_custom_type_script = "uid://h7i44cdvsoe4"
 
 [node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/CodesTab/ShopButton" unique_id=1027009320]
@@ -518,24 +565,29 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 0.16666667
-offset_top = -19.833336
-offset_right = 65.166664
-offset_bottom = 3.1666641
+offset_left = 10.842448
+offset_top = -86.0
+offset_right = 75.842445
+offset_bottom = -63.0
 grow_vertical = 2
-text = "code list"
+text = "Found Codes"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Monitor/MonitorScreen/Background/Shop/CodesTab" unique_id=1080610291]
+[node name="ColorRect" type="ColorRect" parent="Monitor/MonitorScreen/Background/Shop/CodesTab/Label" unique_id=872309986]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 163.83337
+offset_bottom = 273.0
+color = Color(0, 0, 0, 0.28235295)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Monitor/MonitorScreen/Background/Shop/CodesTab/Label/ColorRect" unique_id=1080610291]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = 0.16667175
-offset_right = 95.5
-offset_bottom = 64.83333
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Monitor/MonitorScreen/Background/Shop/CodesTab/ScrollContainer" unique_id=474699175]
+[node name="VBoxContainer" type="VBoxContainer" parent="Monitor/MonitorScreen/Background/Shop/CodesTab/Label/ColorRect/ScrollContainer" unique_id=474699175]
 layout_mode = 2
 
 [node name="TabBar" type="TabBar" parent="Monitor/MonitorScreen/Background/Shop" unique_id=398106389]
@@ -544,9 +596,9 @@ anchors_preset = -1
 anchor_right = 0.998
 anchor_bottom = 1.0
 offset_left = 0.16668701
-offset_top = 22.166664
-offset_right = 0.027679443
-offset_bottom = -84.83333
+offset_top = 56.000008
+offset_right = -374.9007
+offset_bottom = -296.0
 current_tab = 0
 tab_alignment = 1
 close_with_middle_mouse = false
@@ -557,56 +609,72 @@ tab_2/title = "code"
 
 [node name="TopBar" type="ColorRect" parent="Monitor/MonitorScreen" unique_id=164204795]
 z_index = 1
-layout_mode = 0
-offset_right = 180.5
-offset_bottom = 21.5
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -6.3242188
+offset_right = 9.0
+offset_bottom = 55.0
+grow_horizontal = 2
 mouse_filter = 1
 color = Color(0.46934968, 0.56413317, 0.66613436, 1)
 
-[node name="HomeButton" type="Button" parent="Monitor/MonitorScreen/TopBar" unique_id=1481770026]
+[node name="SelectionAnchor" type="Control" parent="Monitor/MonitorScreen/TopBar" unique_id=1329018289]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -5.4166794
-offset_top = -11.5
-offset_right = 5.4166794
-offset_bottom = 11.5
+offset_left = -255.5
+offset_top = -20.0
+offset_right = 255.5
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_km7bn")
-text = "x"
 
-[node name="Clicks" type="Label" parent="Monitor/MonitorScreen/TopBar" unique_id=67382137]
+[node name="Clicks" type="Label" parent="Monitor/MonitorScreen/TopBar/SelectionAnchor" unique_id=67382137]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 1
-offset_left = 2.5
-offset_top = 0.5
-offset_right = 42.5
-offset_bottom = 23.5
+offset_right = 250.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 16
 text = "0c"
 
-[node name="Money" type="Label" parent="Monitor/MonitorScreen/TopBar" unique_id=1019121121]
+[node name="Money" type="Label" parent="Monitor/MonitorScreen/TopBar/SelectionAnchor" unique_id=1019121121]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 250.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 16
+text = "0$"
+vertical_alignment = 2
+
+[node name="HomeButton" type="Button" parent="Monitor/MonitorScreen/TopBar/SelectionAnchor" unique_id=1481770026]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -42.5
-offset_top = 0.5
-offset_right = -2.5
-offset_bottom = 23.5
+offset_left = -42.999878
+offset_top = -17.5
+offset_bottom = 49.5
 grow_horizontal = 0
-text = "0$"
-horizontal_alignment = 2
+theme = SubResource("Theme_km7bn")
+text = "x"
 
 [node name="Static" type="ColorRect" parent="Monitor/MonitorScreen" unique_id=1968077364]
 visible = false
 z_index = 1
-layout_mode = 0
-offset_left = -2.1666565
-offset_right = 183.16669
-offset_bottom = 137.83333
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="ColorRect" type="ColorRect" parent="Monitor/MonitorScreen/Static" unique_id=1803235062]
@@ -660,6 +728,7 @@ grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(255, 0)
+offset_transform_position_ratio = Vector2(0, 0.1)
 offset_transform_pivot_ratio = Vector2(0.35, 0.5)
 texture = ExtResource("23_lpaod")
 

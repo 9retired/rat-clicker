@@ -7,7 +7,8 @@ signal code_king_start
 
 enum ShopItem {
 	CAM,
-	CODE
+	CODE,
+	FRIEND
 }
 
 const PRICES : Dictionary[ShopItem,int] = {

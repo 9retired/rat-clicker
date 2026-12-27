@@ -1,8 +1,8 @@
 extends Control
 
-@onready var click_label : Label = $TopBar/Clicks
-@onready var money_label : Label = $TopBar/Money
-@onready var home_button : Button = $TopBar/HomeButton
+@onready var click_label : Label = $TopBar/SelectionAnchor/Clicks
+@onready var money_label : Label = $TopBar/SelectionAnchor/Money
+@onready var home_button : Button = $TopBar/SelectionAnchor/HomeButton
 
 @onready var rat_cam : SubViewportContainer = $Background/RatCam
 @onready var shop_window : ColorRect = $Background/Shop

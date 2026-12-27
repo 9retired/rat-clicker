@@ -13,17 +13,17 @@ func _on_submit_button_pressed():
 	var input : String = code_input.text
 	for code in GameLogic.CODES:
 		if input == code:
-			call("code_"+code)
-			code_input.text = ""
+			GameLogic.call("code_"+code.to_lower())
+			clear()
 			return
-	
-	code_input.text = ""
+	clear()
 	alert_invalid()
+
+func clear():
+	code_input.text = ""
+	code_input.deselect()
 
 func alert_invalid():
 	invalid_alert.visible = true
 	await get_tree().create_timer(0.5).timeout
 	invalid_alert.visible = false
-
-func code_thug():
-	pass

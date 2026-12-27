@@ -2,6 +2,9 @@ extends Node
 
 signal buy_code(code : StringName)
 
+signal code_thug_start
+signal code_king_start
+
 enum ShopItem {
 	CAM,
 	CODE
@@ -19,7 +22,7 @@ var shop_request_methods : Dictionary[GameLogic.ShopItem,Callable] = {
 
 const CODES : Array[StringName] = [ # codes can be max 12 characters
 	"thug",
-	"man",
+	"UNDERKING",
 	"test1",
 	"test2",
 	"test3",
@@ -60,3 +63,11 @@ func request_buy_code(button : ShopButton):
 	var code = codes_left.pick_random()
 	codes_left.erase(code)
 	buy_code.emit(code)
+
+
+
+func code_thug():
+	code_thug_start.emit()
+
+func code_underking():
+	code_king_start.emit()

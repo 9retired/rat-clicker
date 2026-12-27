@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b6lbmdx70dxtl"]
+
+[ext_resource type="Script" uid="uid://cdcxl1wks6p27" path="res://src/music_singleton.gd" id="1_1fmjl"]
+[ext_resource type="AudioStream" uid="uid://10b823u6wyjq" path="res://music/didy_camel.ogg" id="2_7s406"]
+[ext_resource type="AudioStream" uid="uid://c412uguykwcw7" path="res://music/back_then.mp3" id="2_pcwum"]
+[ext_resource type="AudioStream" uid="uid://cdxt04b36vhdv" path="res://music/king_theme.ogg" id="3_7s406"]
+
+[node name="Music" type="Node" unique_id=597162014]
+script = ExtResource("1_1fmjl")
+
+[node name="Basic" type="AudioStreamPlayer" parent="." unique_id=464715064]
+stream = ExtResource("2_7s406")
+
+[node name="ThugBeat" type="AudioStreamPlayer" parent="." unique_id=539213901]
+stream = ExtResource("2_pcwum")
+
+[node name="KingTheme" type="AudioStreamPlayer" parent="." unique_id=1231072129]
+stream = ExtResource("3_7s406")

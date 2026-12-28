@@ -93,10 +93,10 @@ tracks/2/path = NodePath("SpriteAnchor/Sprite2D:z_index")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 1.9666667),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.76666665, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [-15, 0]
+"values": [-15, 0, 0]
 }
 tracks/3/type = "method"
 tracks/3/imported = false

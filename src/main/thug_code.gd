@@ -12,6 +12,8 @@ var closeable : bool = false
 
 var last_beat : int = 0
 
+var resume_time : float = 0.0
+
 func _ready() -> void:
 	animation_player.play("RESET")
 	GameLogic.code_thug_start.connect(_start)
@@ -25,6 +27,7 @@ func _start():
 	label.visible = false
 	print("started")
 	visible = true
+	resume_time = MusicSingleton.current_track.get_playback_position()
 	MusicSingleton.play_track(MusicSingleton.Tracks.THUG)
 	
 	while rat.flip_h == true:
@@ -35,8 +38,7 @@ func _start():
 	closeable = true
 	label.visible = true
 	await MusicSingleton.current_track.finished
-	visible = false
-	MusicSingleton.play_track(MusicSingleton.Tracks.BASE)
+	end_event()
 
 func _physics_process(_delta: float) -> void:
 	if visible == false:
@@ -51,9 +53,12 @@ func _physics_process(_delta: float) -> void:
 	
 	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and closeable == true:
-		visible = false
-		MusicSingleton.play_track(MusicSingleton.Tracks.BASE)
+		end_event()
 
+func end_event():
+	visible = false
+	MusicSingleton.play_track(MusicSingleton.Tracks.BASE,0.0,0.0,resume_time)
+	resume_time = 0.0
 
 func music_animation(song_data : Dictionary):
 	var beat : int = song_data.get("beat")

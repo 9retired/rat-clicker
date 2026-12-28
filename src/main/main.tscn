@@ -4,23 +4,29 @@
 [ext_resource type="Script" uid="uid://0stqodci0jm7" path="res://src/main/main.gd" id="1_3s6yk"]
 [ext_resource type="Script" uid="uid://bf3sd3tsujkq4" path="res://src/main/background.gd" id="2_v0ijp"]
 [ext_resource type="Texture2D" uid="uid://bdvntlg735h3t" path="res://images/rat_king.png" id="3_2jinp"]
-[ext_resource type="Texture2D" uid="uid://bqrd3udes7h72" path="res://images/background.png" id="3_6iek0"]
 [ext_resource type="ArrayMesh" uid="uid://2yp7h8u753ro" path="res://models/Rat/Rat.obj" id="3_ab7mr"]
 [ext_resource type="Texture2D" uid="uid://dv7eotgaoru4o" path="res://models/Rat/ea2aa8b2.png" id="4_djufw"]
 [ext_resource type="Script" uid="uid://ctci754mpngd0" path="res://src/main/monitor_screen.gd" id="4_frqgp"]
 [ext_resource type="Shader" uid="uid://cou7qgmdhw5ak" path="res://shaders/sky.gdshader" id="5_jkpqq"]
 [ext_resource type="Script" uid="uid://2410pfgo4w1y" path="res://src/main/rotating_rat.gd" id="5_jqarl"]
 [ext_resource type="Texture2D" uid="uid://d4ev2d286g8sb" path="res://images/windows-xp-bliss-4k-lu-1959686447.jpg" id="5_km7bn"]
+[ext_resource type="Texture2D" uid="uid://diu7vkfae1vdx" path="res://images/table.png" id="5_w0ps7"]
 [ext_resource type="AudioStream" uid="uid://boicakfq0btfq" path="res://music/static.wav" id="6_g523h"]
+[ext_resource type="Texture2D" uid="uid://c6sb5mchkuar2" path="res://images/suave.png" id="7_4e4bf"]
 [ext_resource type="Texture2D" uid="uid://b3vvnxwsqdas0" path="res://images/monitor.png" id="7_30cu5"]
 [ext_resource type="AudioStream" uid="uid://x73uvw7vfced" path="res://music/voice.wav" id="7_lpaod"]
+[ext_resource type="Texture2D" uid="uid://4lv4hp3n0eal" path="res://images/lamp.png" id="7_w0ps7"]
+[ext_resource type="Texture2D" uid="uid://bc7r6hfohe5qr" path="res://images/notes1.png" id="8_4iboa"]
 [ext_resource type="Script" uid="uid://4hvy5ljwk2pj" path="res://src/main/code_window.gd" id="9_2nke2"]
+[ext_resource type="Texture2D" uid="uid://b64ytq78nynlt" path="res://images/notes2.png" id="9_dsb4l"]
 [ext_resource type="Script" uid="uid://b7jkyii63g6ll" path="res://src/main/shop.gd" id="11_erw1m"]
+[ext_resource type="Texture2D" uid="uid://buqhjjbldad2w" path="res://images/keyboard.png" id="11_wt2p2"]
 [ext_resource type="Script" uid="uid://h7i44cdvsoe4" path="res://src/main/shop_button.gd" id="12_w0wra"]
 [ext_resource type="Script" uid="uid://diodkyc8hi0uk" path="res://src/main/codes_tab.gd" id="13_ibsor"]
 [ext_resource type="Texture2D" uid="uid://b4hhwq7bhyc86" path="res://images/hallway.png" id="14_hc2u7"]
 [ext_resource type="Script" uid="uid://mx3ow4jstuaw" path="res://src/main/thug_code.gd" id="15_hmxxs"]
 [ext_resource type="Shader" uid="uid://cr0sqhhie5a5c" path="res://shaders/noise.gdshader" id="18_nevsn"]
+[ext_resource type="Script" uid="uid://crwldh8sht70v" path="res://src/main/options_tab.gd" id="19_jf15o"]
 [ext_resource type="Shader" uid="uid://bctgyr7r6yyoy" path="res://shaders/vignette.gdshader" id="23_g523h"]
 [ext_resource type="Texture2D" uid="uid://c5savwtw3w70k" path="res://images/ratthug.png" id="23_lpaod"]
 [ext_resource type="Script" uid="uid://c84adabxwmmnv" path="res://src/main/friend_environment.gd" id="24_lpaod"]
@@ -29,6 +35,68 @@
 shader = ExtResource("23_g523h")
 shader_parameter/inner_radius = 0.0
 shader_parameter/outer_radius = 1.0
+
+[sub_resource type="Animation" id="Animation_wt2p2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Notes1:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Notes2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_dsb4l"]
+resource_name = "suave"
+length = 3.0000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Notes1:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Notes2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wt2p2"]
+_data = {
+&"RESET": SubResource("Animation_wt2p2"),
+&"suave": SubResource("Animation_dsb4l")
+}
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jkpqq"]
 resource_name = "ea2aa8b2_dds"
@@ -195,6 +263,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("14_hc2u7")
 
 [node name="Desk" type="TextureRect" parent="Background" unique_id=243308696]
@@ -204,7 +273,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_6iek0")
+mouse_filter = 2
+texture = ExtResource("5_w0ps7")
 
 [node name="King" type="TextureRect" parent="Background" unique_id=68275703]
 self_modulate = Color(1, 1, 1, 0)
@@ -214,7 +284,74 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("3_2jinp")
+
+[node name="Suave" type="TextureRect" parent="Background" unique_id=732804921]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_4e4bf")
+
+[node name="StartEventButton" type="Button" parent="Background/Suave" unique_id=2016413633]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -506.0
+offset_top = 45.0
+offset_right = -466.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Notes1" type="TextureRect" parent="Background/Suave" unique_id=210868248]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("8_4iboa")
+
+[node name="Notes2" type="TextureRect" parent="Background/Suave" unique_id=713939282]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("9_dsb4l")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background/Suave" unique_id=1436406545]
+libraries/ = SubResource("AnimationLibrary_wt2p2")
+
+[node name="Lamp" type="TextureRect" parent="Background" unique_id=839769172]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_w0ps7")
+
+[node name="Keyboard" type="TextureRect" parent="Background" unique_id=1513994418]
+z_index = 101
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_wt2p2")
 
 [node name="Rat" type="Control" parent="." unique_id=1903717642]
 layout_mode = 1
@@ -222,9 +359,10 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_top = -324.0
-offset_right = 767.0
-offset_bottom = 324.0
+offset_right = 1071.0
+offset_bottom = 349.0
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Rat" type="TextureRect" parent="Rat" unique_id=1802695748]
 layout_mode = 1
@@ -239,6 +377,7 @@ grow_horizontal = 0
 grow_vertical = 0
 offset_transform_enabled = true
 offset_transform_pivot_ratio = Vector2(0.333, 0.5)
+mouse_filter = 2
 texture = ExtResource("1_3eh75")
 
 [node name="RatButton" type="Button" parent="Rat/Rat" unique_id=1488585461]
@@ -540,7 +679,70 @@ offset_bottom = 26.0
 grow_horizontal = 2
 grow_vertical = 0
 
+[node name="ShopButton2" type="Button" parent="Monitor/MonitorScreen/Background/Shop/AppsTab" unique_id=312384433]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -205.16211
+offset_top = 46.0
+offset_right = -105.16211
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "HOLD PET"
+script = ExtResource("12_w0wra")
+item = 7
+metadata/_custom_type_script = "uid://h7i44cdvsoe4"
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/AppsTab/ShopButton2" unique_id=1647299096]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -23.0
+offset_top = 3.0
+offset_right = 23.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/AppsTab" unique_id=1784071714]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.16211
+offset_top = -47.0
+offset_right = 50.83789
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+1 Mult When Active"
+
+[node name="Label2" type="Label" parent="Monitor/MonitorScreen/Background/Shop/AppsTab" unique_id=915501387]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 80.83789
+offset_top = -47.0
+offset_right = 139.83789
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+1 Mult"
+
 [node name="UpgradesTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=878094471]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -647,16 +849,49 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "250$"
 
+[node name="ShopButton4" type="Button" parent="Monitor/MonitorScreen/Background/Shop/UpgradesTab" unique_id=1886781168]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.16211
+offset_top = -59.0
+offset_right = 66.83789
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+10K Cash Per Click"
+script = ExtResource("12_w0wra")
+item = 6
+metadata/_custom_type_script = "uid://h7i44cdvsoe4"
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/UpgradesTab/ShopButton4" unique_id=1932059865]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.5
+offset_top = 1.0
+offset_right = 16.5
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "250$"
+
 [node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/UpgradesTab" unique_id=1435345027]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -78.16211
-offset_top = 74.0
-offset_right = 8.837891
-offset_bottom = 97.0
-grow_horizontal = 2
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 233.67578
+offset_top = -132.0
+offset_right = 320.67578
+offset_bottom = -109.0
+grow_vertical = 2
 text = "x$ per click"
 
 [node name="CodesTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=130023998]
@@ -732,6 +967,48 @@ grow_vertical = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="Monitor/MonitorScreen/Background/Shop/CodesTab/Label/ColorRect/ScrollContainer" unique_id=474699175]
 layout_mode = 2
 
+[node name="OptionsTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=211954815]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("19_jf15o")
+
+[node name="HSlider" type="HSlider" parent="Monitor/MonitorScreen/Background/Shop/OptionsTab" unique_id=1315734287]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.16211
+offset_top = -8.0
+offset_right = 189.16211
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 1.0
+step = 0.05
+
+[node name="Label" type="Label" parent="Monitor/MonitorScreen/Background/Shop/OptionsTab" unique_id=1609103521]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -29.16211
+offset_top = -37.0
+offset_right = 29.83789
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Volume"
+horizontal_alignment = 1
+
 [node name="TabBar" type="TabBar" parent="Monitor/MonitorScreen/Background/Shop" unique_id=398106389]
 layout_mode = 1
 anchors_preset = -1
@@ -739,15 +1016,16 @@ anchor_right = 0.998
 anchor_bottom = 1.0
 offset_left = 0.16668701
 offset_top = 56.000008
-offset_right = -374.9007
+offset_right = -322.9007
 offset_bottom = -296.0
 current_tab = 0
 tab_alignment = 1
 close_with_middle_mouse = false
-tab_count = 3
+tab_count = 4
 tab_0/title = "apps"
 tab_1/title = "upgr"
 tab_2/title = "code"
+tab_3/title = "opts"
 
 [node name="TopBar" type="ColorRect" parent="Monitor/MonitorScreen" unique_id=164204795]
 z_index = 1
@@ -893,7 +1171,6 @@ horizontal_alignment = 1
 libraries/ = SubResource("AnimationLibrary_jf15o")
 
 [node name="FriendEnvironment" type="Node2D" parent="." unique_id=456437434]
-visible = false
 position = Vector2(993, 992)
 script = ExtResource("24_lpaod")
 

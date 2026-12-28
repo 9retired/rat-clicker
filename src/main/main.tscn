@@ -970,7 +970,6 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="OptionsTab" type="Control" parent="Monitor/MonitorScreen/Background/Shop" unique_id=211954815]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1010,6 +1009,36 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Volume"
 horizontal_alignment = 1
+
+[node name="QuitButton" type="Button" parent="Monitor/MonitorScreen/Background/Shop/OptionsTab" unique_id=1770024018]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.16211
+offset_top = -58.0
+offset_right = 21.83789
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Quit"
+
+[node name="Fullscreen" type="Button" parent="Monitor/MonitorScreen/Background/Shop/OptionsTab" unique_id=470865513]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.1621094
+offset_top = 26.0
+offset_right = 3.8378906
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Toggle Fullscreen"
 
 [node name="TabBar" type="TabBar" parent="Monitor/MonitorScreen/Background/Shop" unique_id=398106389]
 layout_mode = 1

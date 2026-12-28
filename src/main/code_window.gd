@@ -14,6 +14,8 @@ func _ready() -> void:
 func _on_submit_button_pressed():
 	if GameLogic.is_suave_event_happening:
 		return
+	if GameLogic.underking_active:
+		return
 	if invalid_alert.visible == true:
 		return
 	var input : String = code_input.text

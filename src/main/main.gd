@@ -155,6 +155,8 @@ func _on_suave_unlock():
 	suave_rat.visible = true
 
 func _suave_rat_event():
+	if GameLogic.underking_active:
+		return
 	if GameLogic.is_suave_event_happening:
 		return
 	GameLogic.is_suave_event_happening = true
@@ -176,6 +178,7 @@ func _suave_rat_event():
 	MusicSingleton.play_track(MusicSingleton.Tracks.BASE,0.0,0.0,resume_time)
 
 func _underking_event():
+	GameLogic.underking_active = true
 	suave_rat.visible = false
 	keyboard.visible = false
 	monitor_static.visible = true
@@ -228,6 +231,7 @@ func _underking_event():
 	await get_tree().create_timer(1.5).timeout
 	MusicSingleton.play_track(MusicSingleton.Tracks.BASE)
 	friend_environment.unscare_friend()
+	GameLogic.underking_active = false
 
 func rat_run_away():
 	var tween := get_tree().create_tween()

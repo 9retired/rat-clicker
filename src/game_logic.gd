@@ -7,6 +7,7 @@ signal code_thug_start
 signal code_king_start
 signal code_unlock_suave
 signal code_unlock_keyboard
+signal code_puker_start
 
 enum ShopItem {
 	CAM,
@@ -45,7 +46,8 @@ const CODES : Array[StringName] = [ # codes can be max 12 characters
 	"thug",
 	"UNDERKING",
 	"suave",
-	"keyboard"
+	"keyboard",
+	"puker"
 ]
 
 var codes_left : Array[StringName]
@@ -62,6 +64,7 @@ var suave_rat_unlocked : bool = false
 
 var is_suave_event_happening : bool = false
 
+var underking_active : bool = false
 var seen_underking : bool = false
 
 var keyboard_unlocked : bool = false
@@ -162,3 +165,6 @@ func code_keyboard():
 		return
 	keyboard_unlocked = true
 	code_unlock_keyboard.emit()
+
+func code_puker():
+	code_puker_start.emit()

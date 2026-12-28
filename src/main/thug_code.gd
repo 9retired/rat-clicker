@@ -56,6 +56,8 @@ func _physics_process(_delta: float) -> void:
 		end_event()
 
 func end_event():
+	if visible == false:
+		return
 	visible = false
 	MusicSingleton.play_track(MusicSingleton.Tracks.BASE,0.0,0.0,resume_time)
 	resume_time = 0.0

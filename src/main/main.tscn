@@ -30,6 +30,8 @@
 [ext_resource type="Shader" uid="uid://bctgyr7r6yyoy" path="res://shaders/vignette.gdshader" id="23_g523h"]
 [ext_resource type="Texture2D" uid="uid://c5savwtw3w70k" path="res://images/ratthug.png" id="23_lpaod"]
 [ext_resource type="Script" uid="uid://c84adabxwmmnv" path="res://src/main/friend_environment.gd" id="24_lpaod"]
+[ext_resource type="Texture2D" uid="uid://bd2c1ablw2mew" path="res://images/puker.png" id="30_40g5d"]
+[ext_resource type="Script" uid="uid://0xfbksuwnhih" path="res://src/main/puker_code.gd" id="30_re3n7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_suhym"]
 shader = ExtResource("23_g523h")
@@ -1170,7 +1172,39 @@ horizontal_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ThugCode/ColorRect" unique_id=990537489]
 libraries/ = SubResource("AnimationLibrary_jf15o")
 
+[node name="PukerCode" type="Control" parent="." unique_id=1451660252]
+visible = false
+z_index = 99
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("30_re3n7")
+
+[node name="ColorRect" type="ColorRect" parent="PukerCode" unique_id=1532760380]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="PukerCode/ColorRect" unique_id=253319907]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("30_40g5d")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PukerCode" unique_id=982646332]
+
 [node name="FriendEnvironment" type="Node2D" parent="." unique_id=456437434]
+visible = false
 position = Vector2(993, 992)
 script = ExtResource("24_lpaod")
 

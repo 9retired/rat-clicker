@@ -12,6 +12,7 @@ config_version=5
 
 config/name="rat-clicker"
 config/tags=PackedStringArray("secret_santa")
+run/main_scene="uid://b6teh2lfgoixy"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
